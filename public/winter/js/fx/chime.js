@@ -63,11 +63,34 @@ WW.chime = (function () {
     try { track(); } catch (e) { /* 音频不可用时静默 */ }
   }
 
+  /* 单个音符（供灯串等模块用） */
+  function note(freq, delay, dur) {
+    if (!enabled) return;
+    try { bell(freq, delay || 0, 0.16, dur || 0.5); } catch (e) {}
+  }
+
+  /* 旋律播放：seq=[[freq, startBeat, durBeats], ...]
+     onNote(idx) 会在每个音符开始时刻回调（用于灯珠动画）
+     返回总时长（毫秒） */
+  function melody(seq, bpm, onNote) {
+    var beat = 60 / (bpm || 130);
+    var lastEnd = 0;
+    seq.forEach(function (n, idx) {
+      var start = n[1] * beat, len = n[2] * beat;
+      if (enabled) {
+        try { bell(n[0], start, 0.15, Math.max(len * 0.92, 0.15)); } catch (e) {}
+      }
+      setTimeout(function () { if (onNote) onNote(idx); }, start * 1000);
+      lastEnd = Math.max(lastEnd, start + len);
+    });
+    return lastEnd * 1000; /* start/len 已是秒 */
+  }
+
   function toggle() {
     enabled = !enabled;
     if (enabled) play('ding');
     return enabled;
   }
 
-  return { play: play, toggle: toggle, isOn: function () { return enabled; } };
+  return { play: play, note: note, melody: melody, toggle: toggle, isOn: function () { return enabled; } };
 })();

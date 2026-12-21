@@ -22,6 +22,7 @@
   <div id="snow"></div>
   <div id="sparkles"></div>
   <div id="confetti"></div>
+  <div id="sky"></div>
 
   <!-- 导航 -->
   <nav class="nav" id="nav" aria-label="页面导航">
@@ -29,13 +30,19 @@
     <a href="#count"  class="nav-link">⏳ 倒计时</a>
     <a href="#wish"   class="nav-link">💌 祝福卡</a>
     <a href="#gift"   class="nav-link">🎁 礼物</a>
-    <a href="#list"   class="nav-link">⛄ 小事清单</a>
+    <a href="#arcade" class="nav-link">🎠 扭蛋</a>
+    <a href="#cocoa"  class="nav-link">☕ 特调</a>
+    <a href="#dream"  class="nav-link">🎈 心愿</a>
+    <a href="#doodle" class="nav-link">🖌️ 画板</a>
+    <a href="#list"   class="nav-link">✅ 清单</a>
     <a href="#cards"  class="nav-link">🖼️ 明信片</a>
     <button class="nav-bell" id="bellBtn" title="音效开关" aria-label="音效开关">🔔</button>
   </nav>
 
   <!-- 英雄区 -->
   <header class="hero" id="home">
+    <div class="lights" id="lights" aria-hidden="true"></div>
+
     <div class="chips">
       <span class="chip" id="chip-dz">🥟</span>
       <span class="chip" id="chip-pa">🍎</span>
@@ -58,20 +65,37 @@
         <span class="hat"></span><span class="em">🎄</span>
         <span class="bubble">许愿交给我</span>
       </div>
+      <div class="buddy" data-key="pengyou" data-bless="ni">
+        <span class="hat"></span><span class="em">⛄</span>
+        <span class="bubble">冷场我负责</span>
+      </div>
+      <div class="buddy" data-key="qie" data-bless="shengdan">
+        <span class="hat"></span><span class="em">🐧</span>
+        <span class="bubble">分你一半鱼</span>
+      </div>
     </div>
 
-    <div class="scroll-cue">往下滑，还有惊喜 ↓</div>
+    <div class="scroll-cue">往下滑，惊喜还有八层楼 ↓</div>
   </header>
 
   <main>
 
-    <!-- 倒计时 -->
+    <!-- 倒计时 + 年度进度 -->
     <section class="sec reveal" id="count">
       <div class="sec-head">
         <h2>⏳ 冬日三连倒计时</h2>
         <p>每个重要的日子，都有人替你数着</p>
       </div>
       <div class="cd-grid" id="cdGrid"></div>
+
+      <div class="yp-card">
+        <div class="yp-top">
+          <span>📅 2026 进度条</span>
+          <span class="yp-pct" id="ypPct">--%</span>
+        </div>
+        <div class="yp-bar"><span class="yp-fill" id="ypFill"></span></div>
+        <p class="yp-text" id="ypText">正在读取今年的余额……</p>
+      </div>
     </section>
 
     <!-- 祝福卡 -->
@@ -104,6 +128,112 @@
       <div class="gift-zone">
         <button class="gift-btn" id="giftBtn" aria-label="拆开礼物">🎁</button>
         <p class="gift-tip">点开它，有彩带和心里话 👆</p>
+      </div>
+    </section>
+
+    <!-- 扭蛋 + 八音盒 -->
+    <section class="sec reveal" id="arcade">
+      <div class="sec-head">
+        <h2>🎠 好运扭蛋 & 圣诞八音盒</h2>
+        <p>摇一颗今天的运气，再听一首小小的心意</p>
+      </div>
+      <div class="play-row">
+
+        <div class="machine-card">
+          <div class="gacha" id="gacha">
+            <div class="g-dom" id="gDom"></div>
+            <div class="g-body">
+              <div class="g-slot"></div>
+              <div class="g-knob">GO</div>
+            </div>
+            <div class="g-capsule" id="gCapsule"></div>
+          </div>
+          <p class="g-result" id="gResult">投币口空空，但心是满的</p>
+          <button class="main" id="gBtn">🪙 摇一颗好运</button>
+        </div>
+
+        <div class="machine-card">
+          <div class="mbox" id="mbox">
+            <span class="em">🎠</span>
+            <span class="crank">●</span>
+          </div>
+          <div class="m-lamps" id="mLamps"></div>
+          <div class="controls" style="margin-top:14px">
+            <button id="mbTrack0">🔔 铃儿响叮当</button>
+            <button id="mbTrack1">🎄 圣诞祝福曲</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 热可可实验室 -->
+    <section class="sec reveal" id="cocoa">
+      <div class="sec-head">
+        <h2>☕ 热可可实验室</h2>
+        <p>本店只招待一位客人，请随意搭配</p>
+      </div>
+      <div class="cocoa-card">
+        <div class="c-row"><div class="c-label">1️⃣ 选个基底</div><div id="cBase"></div></div>
+        <div class="c-row"><div class="c-label">2️⃣ 撒点小料</div><div id="cTop"></div></div>
+        <div class="c-row"><div class="c-label">3️⃣ 加点隐藏配方</div><div id="cSecret"></div></div>
+        <div class="c-cup">
+          <span class="steam" id="st1">〰</span>
+          <span class="steam d2" id="st2">〰</span>
+          <span class="steam d3" id="st3">〰</span>
+          <span class="cup" id="cCup">🍫</span>
+        </div>
+        <div style="text-align:center"><button class="main" id="cBtn">🧑‍🍳 开始调制</button></div>
+        <p class="c-result" id="cResult">等待大厨动手……</p>
+      </div>
+    </section>
+
+    <!-- 许愿气球 + 雪人传话 -->
+    <section class="sec reveal" id="dream">
+      <div class="sec-head">
+        <h2>🎈 放个愿望 & ⛄ 跟雪人说句悄悄话</h2>
+        <p>愿望交给天空，烦恼交给雪人</p>
+      </div>
+      <div class="play-row">
+
+        <div class="machine-card balloon-wrap">
+          <div class="balloon-preview">🎈</div>
+          <input class="wish-input" id="wishInput" maxlength="30" placeholder="写下愿望（越具体越灵）……">
+          <div class="controls">
+            <button class="main" id="wishBtn">🕊️ 放飞！</button>
+          </div>
+          <div id="wishChips"></div>
+          <p class="doodle-note" id="wishCount"></p>
+        </div>
+
+        <div class="sm-card">
+          <div class="sm-stage" id="smStage">
+            <span class="sm-em">⛄</span>
+          </div>
+          <div class="sm-bubble" id="smBubble">喂——我是雪人传话机！把话丢进来，我给你翻译成品味祝福。</div>
+          <div class="sm-input-row">
+            <input class="wish-input" id="smInput" maxlength="40" placeholder="说点什么，比如：明天不想上班……">
+            <button class="main" id="smBtn">投递 ❄️</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 雪地画板 -->
+    <section class="sec reveal" id="doodle">
+      <div class="sec-head">
+        <h2>🖌️ 雪地画板</h2>
+        <p>用冬天的小玩意儿涂一幅，画完可以带走</p>
+      </div>
+      <div class="doodle">
+        <div class="brushes" id="brushes"></div>
+        <canvas id="doodlePad" height="280"></canvas>
+        <div class="controls">
+          <button id="doodleClear">🧹 铲掉重画</button>
+          <button class="main" id="doodleSave">📥 存成图片带走</button>
+        </div>
+        <p class="doodle-note">提示：按住拖动画，效果像下雪的轨迹</p>
       </div>
     </section>
 
@@ -166,14 +296,22 @@
   <script src="js/fx/confetti.js"></script>
   <script src="js/fx/chime.js"></script>
   <script src="js/fx/reveal.js"></script>
+  <script src="js/fx/lights.js"></script>
 
   <script src="js/modules/toast.js"></script>
   <script src="js/modules/modal.js"></script>
   <script src="js/modules/typewriter.js"></script>
   <script src="js/modules/countdown.js"></script>
+  <script src="js/modules/progress.js"></script>
   <script src="js/modules/blessings.js"></script>
   <script src="js/modules/buddies.js"></script>
   <script src="js/modules/gift.js"></script>
+  <script src="js/modules/gacha.js"></script>
+  <script src="js/modules/musicbox.js"></script>
+  <script src="js/modules/cocoa.js"></script>
+  <script src="js/modules/balloons.js"></script>
+  <script src="js/modules/snowman.js"></script>
+  <script src="js/modules/doodle.js"></script>
   <script src="js/modules/checklist.js"></script>
   <script src="js/modules/postcards.js"></script>
   <script src="js/modules/marquee.js"></script>

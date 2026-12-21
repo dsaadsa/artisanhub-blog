@@ -25,13 +25,14 @@ WW.buddies = (function () {
 
   function poke(buddy) {
     var key = buddy.dataset.key;
+    var blessKey = buddy.dataset.bless || key;
     buddy.classList.remove('pop');
     void buddy.offsetWidth;          // 重启动画
     buddy.classList.add('pop');
     burst(buddy);
     WW.toast.show(WW.utils.fill(WW.utils.pick(WW.config.poke[key])));
     WW.chime.play('ding');
-    WW.blessings.show(key);
+    WW.blessings.show(blessKey);
   }
 
   function init() {
