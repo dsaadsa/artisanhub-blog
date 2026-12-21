@@ -40,6 +40,12 @@ export default function Home() {
                 >
                   了解更多
                 </Link>
+                <Link
+                  href="/winter/"
+                  className="inline-flex h-11 items-center rounded-full bg-gradient-to-r from-[#ff8fab] via-[#ff9a56] to-[#ffab3d] px-6 text-[14px] font-medium text-white shadow-sm transition-all duration-500 ease-out hover:brightness-110"
+                >
+                  ❄️ 冬日祝福
+                </Link>
               </div>
             </motion.div>
 

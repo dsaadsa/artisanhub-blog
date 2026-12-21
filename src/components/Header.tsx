@@ -8,6 +8,7 @@ const nav = [
   { href: "/works", label: "作品" },
   { href: "/about", label: "关于" },
   { href: "/contact", label: "联系" },
+  { href: "/winter/", label: "❄️ 冬日祝福" },
 ] as const;
 
 export function Header() {

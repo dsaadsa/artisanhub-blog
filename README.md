@@ -37,3 +37,26 @@ This will generate a static export in the `out` directory.
 Deployed to GitHub Pages using GitHub Actions.
 
 Access the blog at: https://dsaadsa.github.io/artisanhub-blog/
+
+## ❄️ 冬日祝福子项目（public/winter）
+
+一个独立的静态祝福网页（冬至 × 平安夜 × 圣诞主题，原生 HTML/CSS/JS，零依赖），
+放在 `public/winter/` 下，随博客一起构建发布。
+
+- **线上地址**：https://dsaadsa.github.io/artisanhub-blog/winter/
+- **博客入口**：顶部导航「❄️ 冬日祝福」+ 首页渐变按钮
+- **本地调试**：`npm run dev` 后访问 http://localhost:3000/winter/
+  （或直接双击 `public/winter/index.html`，效果完全一致）
+
+### 维护指南
+
+所有文案集中在 `public/winter/js/config.js`：
+
+- `to`：收礼人名字，全站自动替换（模板 `{{to}}`）
+- `blessings` / `gifts` / `poke` / `shortBlessings`：各类祝福文案
+- `events`：节日倒计时定义（month 为 0 基，11 = 十二月）
+- `checklist`：冬日小事清单（访客勾选保存在浏览器 localStorage）
+
+页面特性：飘雪（可接住幸运雪花）、打字机祝福卡、WebAudio 合成铃声（可静音）、
+拆礼物彩带、明信片墙、名字彩蛋。支持 `prefers-reduced-motion` 无障碍降级。
+

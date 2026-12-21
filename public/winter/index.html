@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="冬至 × 平安夜 × 圣诞 —— 一份送给杨丽的冬日祝福">
+  <title>杨丽，送你一整个冬天 ❄️</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❄️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+  <!-- 特效层 -->
+  <div id="snow"></div>
+  <div id="sparkles"></div>
+  <div id="confetti"></div>
+
+  <!-- 导航 -->
+  <nav class="nav" id="nav" aria-label="页面导航">
+    <a href="#home"   class="nav-link active">🏠 首页</a>
+    <a href="#count"  class="nav-link">⏳ 倒计时</a>
+    <a href="#wish"   class="nav-link">💌 祝福卡</a>
+    <a href="#gift"   class="nav-link">🎁 礼物</a>
+    <a href="#list"   class="nav-link">⛄ 小事清单</a>
+    <a href="#cards"  class="nav-link">🖼️ 明信片</a>
+    <button class="nav-bell" id="bellBtn" title="音效开关" aria-label="音效开关">🔔</button>
+  </nav>
+
+  <!-- 英雄区 -->
+  <header class="hero" id="home">
+    <div class="chips">
+      <span class="chip" id="chip-dz">🥟</span>
+      <span class="chip" id="chip-pa">🍎</span>
+      <span class="chip" id="chip-sd">🎄</span>
+    </div>
+
+    <h1><span class="name" id="nameTag" data-fill="{{to}}" title="听说连戳三下有惊喜">杨丽</span>，送你一整个冬天 ❄️</h1>
+    <p class="sub">冬至 · 平安夜 · 圣诞 —— 三个节日排队祝你快乐</p>
+
+    <div class="buddies">
+      <div class="buddy" data-key="dongzhi">
+        <span class="hat"></span><span class="em">🥟</span>
+        <span class="bubble">冬至吃我！</span>
+      </div>
+      <div class="buddy" data-key="pingan">
+        <span class="hat"></span><span class="em">🍎</span>
+        <span class="bubble">咬一口平安</span>
+      </div>
+      <div class="buddy" data-key="shengdan">
+        <span class="hat"></span><span class="em">🎄</span>
+        <span class="bubble">许愿交给我</span>
+      </div>
+    </div>
+
+    <div class="scroll-cue">往下滑，还有惊喜 ↓</div>
+  </header>
+
+  <main>
+
+    <!-- 倒计时 -->
+    <section class="sec reveal" id="count">
+      <div class="sec-head">
+        <h2>⏳ 冬日三连倒计时</h2>
+        <p>每个重要的日子，都有人替你数着</p>
+      </div>
+      <div class="cd-grid" id="cdGrid"></div>
+    </section>
+
+    <!-- 祝福卡 -->
+    <section class="sec reveal" id="wish">
+      <div class="sec-head">
+        <h2>💌 今日份祝福</h2>
+        <p>挑一个主题，或者直接摇一条随机的</p>
+      </div>
+      <div class="card">
+        <span class="tape">✂️ 请趁热签收</span>
+        <div class="b-icon" id="bIcon">🥟</div>
+        <p class="b-text"><span id="bText"></span><span id="cursor"></span></p>
+        <span class="b-tag" id="bTag">冬至限定 🥟</span>
+        <div class="controls">
+          <button class="main" id="btnRandom">🎲 随机换一条</button>
+          <button data-key="dongzhi">🥟 冬至</button>
+          <button data-key="pingan">🍎 平安夜</button>
+          <button data-key="shengdan">🎄 圣诞</button>
+          <button data-key="ni">💌 小心意</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 礼物 -->
+    <section class="sec reveal" id="gift">
+      <div class="sec-head">
+        <h2>🎁 有个礼物一直在晃</h2>
+        <p>凑近听，里面叮叮咚咚的</p>
+      </div>
+      <div class="gift-zone">
+        <button class="gift-btn" id="giftBtn" aria-label="拆开礼物">🎁</button>
+        <p class="gift-tip">点开它，有彩带和心里话 👆</p>
+      </div>
+    </section>
+
+    <!-- 小事清单 -->
+    <section class="sec reveal" id="list">
+      <div class="sec-head">
+        <h2 data-fill="⛄ {{to}}的冬日小事清单">⛄ 冬日小事清单</h2>
+        <p>每完成一件就勾一下，进度会帮你记住</p>
+      </div>
+      <div class="list-wrap">
+        <div class="list-progress">
+          <div class="bar"><span id="barFill"></span></div>
+          <p id="listNote" style="font-size:13px;color:#c68ba0;margin-top:8px;text-align:center;"></p>
+        </div>
+        <div id="checkList"></div>
+      </div>
+    </section>
+
+    <!-- 明信片墙 -->
+    <section class="sec reveal" id="cards">
+      <div class="sec-head">
+        <h2>🖼️ 明信片墙</h2>
+        <p>点击任意一张，可以拿近了看</p>
+      </div>
+      <div class="pc-grid" id="pcGrid"></div>
+    </section>
+
+  </main>
+
+  <!-- 跑马灯 -->
+  <div class="ticker">
+    <span class="ticker-track" id="tickerTrack"></span>
+  </div>
+
+  <footer>
+    <p data-fill="由 ❄️ 雪花、🥟 热饺子、🍬 圣诞糖 和一点点喜欢，为 {{to}} 制成">由雪花、热饺子、圣诞糖和一点点喜欢制成</p>
+    <p class="big">祝你快乐，不止这个冬天 ☃️</p>
+    <p style="font-size:12px;color:#cbb0ba;">P.S. 听说在键盘上打出你的名字，会发生点事……</p>
+  </footer>
+
+  <!-- 通用弹窗 -->
+  <div class="modal" id="modal">
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose" aria-label="关闭">✕</button>
+      <div class="gift-em" id="mIcon">🎁✨</div>
+      <p id="mText"></p>
+      <div class="controls" id="mBtns"></div>
+    </div>
+  </div>
+
+  <!-- 轻提示 -->
+  <div id="toast"></div>
+
+  <!-- ========== 脚本（按依赖顺序加载） ========== -->
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+
+  <script src="js/fx/snow.js"></script>
+  <script src="js/fx/sparkles.js"></script>
+  <script src="js/fx/confetti.js"></script>
+  <script src="js/fx/chime.js"></script>
+  <script src="js/fx/reveal.js"></script>
+
+  <script src="js/modules/toast.js"></script>
+  <script src="js/modules/modal.js"></script>
+  <script src="js/modules/typewriter.js"></script>
+  <script src="js/modules/countdown.js"></script>
+  <script src="js/modules/blessings.js"></script>
+  <script src="js/modules/buddies.js"></script>
+  <script src="js/modules/gift.js"></script>
+  <script src="js/modules/checklist.js"></script>
+  <script src="js/modules/postcards.js"></script>
+  <script src="js/modules/marquee.js"></script>
+  <script src="js/modules/easter-egg.js"></script>
+  <script src="js/modules/nav.js"></script>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
