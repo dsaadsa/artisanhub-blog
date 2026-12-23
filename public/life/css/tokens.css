@@ -1,0 +1,105 @@
+/* ============================================================
+   tokens.css —— 设计令牌：极光星夜（默认）/ 白昼纸质 双主题
+   所有颜色只写在这里，换肤 = 切换 html[data-theme]
+   ============================================================ */
+
+:root, [data-theme="night"] {
+  color-scheme: dark;
+
+  /* 底色与纸面 */
+  --bg0: #0d1330;
+  --bg1: #131b3d;
+  --glass: rgba(255, 255, 255, .055);
+  --glass-strong: rgba(20, 28, 62, .82);
+  --line: rgba(255, 255, 255, .13);
+  --line-soft: rgba(255, 255, 255, .08);
+
+  /* 文字 */
+  --ink: #efe9db;
+  --ink-soft: #9da8c8;
+  --ink-dim: #6b7699;
+
+  /* 极光渐变三段 */
+  --g1: #6be3c0;
+  --g2: #9d8cff;
+  --g3: #ffb58a;
+
+  /* 丸子状态 */
+  --pill-bg: rgba(255, 255, 255, .045);
+  --pill-line: rgba(255, 255, 255, .14);
+  --pill-ink: #97a2c4;
+  --done-grad: linear-gradient(135deg, rgba(107,227,192,.28), rgba(157,140,255,.34), rgba(255,181,138,.30));
+  --done-line: rgba(157, 140, 255, .55);
+  --done-ink: #f2ecdf;
+  --done-glow: 0 0 14px rgba(157, 140, 255, .35);
+
+  /* 功能色 */
+  --ok: #6be3c0;
+  --warn: #ff9a8c;
+
+  --shadow-soft: 0 14px 34px rgba(4, 8, 24, .45);
+  --star-op: .9;
+}
+
+[data-theme="day"] {
+  color-scheme: light;
+
+  --bg0: #f7f2e7;
+  --bg1: #efe7d8;
+  --glass: rgba(255, 255, 255, .72);
+  --glass-strong: rgba(255, 253, 247, .92);
+  --line: rgba(62, 84, 68, .16);
+  --line-soft: rgba(62, 84, 68, .10);
+
+  --ink: #2f4436;
+  --ink-soft: #6f7f70;
+  --ink-dim: #9aa79b;
+
+  --g1: #3fae8e;
+  --g2: #7d6bd8;
+  --g3: #e8875a;
+
+  --pill-bg: #fffdf8;
+  --pill-line: #e6dcc8;
+  --pill-ink: #8a917f;
+  --done-grad: linear-gradient(135deg, #d9f4e5, #e4ddf9);
+  --done-line: #b9a9ec;
+  --done-ink: #4d4370;
+  --done-glow: 0 2px 8px rgba(125, 107, 216, .22);
+
+  --ok: #2f9e78;
+  --warn: #d96a55;
+
+  --shadow-soft: 0 10px 26px rgba(120, 110, 80, .16);
+  --star-op: 0;
+}
+
+/* 分类色点（两主题通用，略调亮度） */
+.cat-love    { --dot: #f2789f; }
+.cat-friends { --dot: #f2c14e; }
+.cat-look    { --dot: #b48cff; }
+.cat-school  { --dot: #6fb7ff; }
+.cat-night   { --dot: #8fa3bf; }
+.cat-skill   { --dot: #63d29a; }
+.cat-solo    { --dot: #4fd6c2; }
+.cat-create  { --dot: #ff9f68; }
+.cat-play    { --dot: #ff6f6f; }
+
+[data-theme="day"] .cat-love    { --dot: #e05c88; }
+[data-theme="day"] .cat-friends { --dot: #d9a52e; }
+[data-theme="day"] .cat-look    { --dot: #8f6fe0; }
+[data-theme="day"] .cat-school  { --dot: #3f92e0; }
+[data-theme="day"] .cat-night   { --dot: #6d7f96; }
+[data-theme="day"] .cat-skill   { --dot: #2fa874; }
+[data-theme="day"] .cat-solo    { --dot: #1fae9c; }
+[data-theme="day"] .cat-create  { --dot: #ec7f3c; }
+[data-theme="day"] .cat-play    { --dot: #e05252; }
+
+/* 尺寸与节奏 */
+:root {
+  --r-card: 20px;
+  --r-pill: 11px;
+  --wrap: 880px;
+  --font-serif: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --font-sans: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}

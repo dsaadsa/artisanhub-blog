@@ -1,0 +1,148 @@
+/* ============================================================
+   overlay.css —— 弹窗 / 轻提示 / 彩带特效层
+   ============================================================ */
+
+/* ---------- 弹窗 ---------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(5, 8, 20, .55);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  animation: fadeIn .25s ease;
+}
+
+.modal[hidden] { display: none; }
+
+@keyframes fadeIn { from { opacity: 0; } }
+
+.modal-card {
+  position: relative;
+  width: min(520px, 94vw);
+  max-height: 84vh;
+  overflow: auto;
+  background: var(--glass-strong);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 30px 28px 24px;
+  box-shadow: var(--shadow-soft);
+  animation: cardUp .3s cubic-bezier(.22, 1, .36, 1);
+  color: var(--ink);
+}
+
+@keyframes cardUp { from { transform: translateY(24px) scale(.96); opacity: 0; } }
+
+.modal-x {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: var(--ink-dim);
+  transition: all .2s;
+}
+
+.modal-x:hover { color: var(--ink); background: var(--glass); transform: rotate(90deg); }
+
+.modal-em {
+  font-size: 40px;
+  text-align: center;
+  background: linear-gradient(135deg, var(--g1), var(--g2), var(--g3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.modal-card h3 { text-align: center; font-family: var(--font-serif); font-size: 19px; margin: 8px 0 10px; letter-spacing: .05em; }
+
+.m-text { text-align: center; font-size: 14.5px; line-height: 1.95; color: var(--ink-soft); white-space: pre-line; }
+
+.m-extra { margin-top: 14px; }
+
+.m-btns { display: flex; gap: 10px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
+
+/* 记忆编辑表单 */
+.memo-form label { display: block; font-size: 13px; color: var(--ink-soft); margin: 12px 0 6px; }
+
+.memo-input, .memo-date {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--pill-bg);
+  border-radius: 11px;
+  padding: 9px 13px;
+  font-size: 14px;
+  outline: none;
+  color: var(--ink);
+}
+
+.memo-input:focus { border-color: var(--done-line); box-shadow: var(--done-glow); }
+.memo-input::placeholder { color: var(--ink-dim); }
+.memo-date { width: 180px; }
+
+.memo-check { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 13.5px; color: var(--ink-soft); cursor: pointer; }
+.memo-check input { accent-color: var(--g2); width: 16px; height: 16px; }
+
+/* 记忆列表（抽签/详情用） */
+.memo-list { display: flex; flex-direction: column; gap: 8px; }
+.memo-item {
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  padding: 9px 13px;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  background: var(--pill-bg);
+}
+.memo-item b { color: var(--ink); font-weight: 600; }
+.memo-item time { font-size: 12px; color: var(--ink-dim); margin-left: 8px; }
+
+/* ---------- 轻提示 ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 34px;
+  transform: translate(-50%, 20px);
+  z-index: 70;
+  background: var(--glass-strong);
+  border: 1px solid var(--done-line);
+  color: var(--ink);
+  border-radius: 99px;
+  padding: 10px 22px;
+  font-size: 14px;
+  box-shadow: var(--shadow-soft);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s, transform .3s;
+  max-width: 88vw;
+  text-align: center;
+}
+
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- 彩带层 ---------- */
+.fx-layer { position: fixed; inset: 0; z-index: 80; pointer-events: none; overflow: hidden; }
+
+.conf {
+  position: absolute;
+  top: -4vh;
+  font-size: 15px;
+  animation: fall var(--fd, 1.6s) linear forwards;
+}
+
+@keyframes fall {
+  to { transform: translate(var(--fx, 0px), 106vh) rotate(var(--fr, 180deg)); opacity: .85; }
+}
+
+/* 星光爆发 */
+.spark {
+  position: absolute;
+  font-size: 13px;
+  animation: sparkFly .8s ease-out forwards;
+}
+
+@keyframes sparkFly {
+  to { transform: translate(var(--sx, 0), var(--sy, 0)) scale(.2); opacity: 0; }
+}

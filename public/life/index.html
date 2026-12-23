@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="night">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✦ 人生已完成清单</title>
+<meta name="description" content="189 件人生小事，点亮你做过的那一件">
+<script>try{var t=localStorage.getItem('lc-theme')||(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'day':'night');document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/toolbar.css">
+<link rel="stylesheet" href="css/grid.css">
+<link rel="stylesheet" href="css/overlay.css">
+</head>
+<body>
+
+<!-- 极光背景层 -->
+<div class="aurora" aria-hidden="true">
+  <span class="a a1"></span><span class="a a2"></span><span class="a a3"></span>
+  <span class="stars"></span>
+</div>
+
+<!-- ============ 英雄区 ============ -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div class="brand">
+        <span class="brand-mark">✦</span>
+        <div>
+          <h1 class="hero-title">人生已完成清单</h1>
+          <p class="hero-sub" id="heroSub">189 件人生小事 · 点过的都会发光</p>
+        </div>
+      </div>
+      <button class="icon-btn" id="themeBtn" title="切换主题">🌙</button>
+    </div>
+
+    <div class="hero-stats">
+      <div class="ring-box">
+        <svg viewBox="0 0 120 120" width="132" height="132" aria-hidden="true">
+          <defs>
+            <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="var(--g1)"/>
+              <stop offset="50%" stop-color="var(--g2)"/>
+              <stop offset="100%" stop-color="var(--g3)"/>
+            </linearGradient>
+          </defs>
+          <circle class="ring-bg" cx="60" cy="60" r="52"/>
+          <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="52"/>
+        </svg>
+        <div class="ring-num"><b id="pctNum">0</b><small>%</small></div>
+      </div>
+      <div class="stats-side">
+        <p class="stats-line">已完成 <b id="doneCount">0</b> / <span id="totalCount">189</span> 件人生小事</p>
+        <div class="milestones" id="milestones"></div>
+        <p class="stats-quote" id="quote"></p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 工具栏 ============ -->
+<nav class="toolbar" id="toolbar">
+  <div class="tool-row">
+    <div class="cat-chips" id="catChips"></div>
+    <div class="tool-search">
+      <input type="search" id="searchInput" placeholder="🔍 想找哪件事？" autocomplete="off">
+      <label class="only-done"><input type="checkbox" id="onlyDone"> 只看已完成</label>
+    </div>
+  </div>
+  <div class="tool-row tool-actions">
+    <button class="tbtn main" id="btnSync">📡 同步到本地数据库</button>
+    <button class="tbtn" id="btnDice">🎲 人生抽签</button>
+    <button class="tbtn" id="btnUndo" disabled>↩︎ 撤销</button>
+    <button class="tbtn" id="btnExport">💾 导出存档</button>
+    <button class="tbtn" id="btnImport">📥 导入存档</button>
+    <span class="sync-dot" id="syncDot" title="有无未同步的改动">●</span>
+  </div>
+</nav>
+
+<!-- ============ 清单主体 ============ -->
+<main class="wrap">
+  <div id="sections"></div>
+  <p class="empty-tip" id="emptyTip" hidden>这里空空如也——换个筛选条件看看？</p>
+</main>
+
+<footer class="foot">
+  <p id="footLine">点亮每一件做过的小事，它们合起来就是你 ✦</p>
+  <p class="foot-mini" id="syncStatus">改动会自动存在这台设备上，不会丢</p>
+  <p class="foot-mini dim">P.S. 双击任意一件小事，可以给它写一行小记忆</p>
+</footer>
+
+<!-- 弹窗（通用） -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <button class="modal-x" id="modalX" aria-label="关闭">✕</button>
+    <div class="modal-em" id="mIcon">✦</div>
+    <h3 id="mTitle"></h3>
+    <p class="m-text" id="mText"></p>
+    <div class="m-extra" id="mExtra"></div>
+    <div class="m-btns" id="mBtns"></div>
+  </div>
+</div>
+
+<!-- 隐藏文件选择 -->
+<input type="file" id="filePick" accept=".json,application/json" hidden>
+
+<!-- 轻提示 -->
+<div class="toast" id="toast"></div>
+
+<!-- 彩带层 -->
+<div class="fx-layer" id="fx" aria-hidden="true"></div>
+
+<script src="js/config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/data/items.js"></script>
+<script src="js/state.js"></script>
+<script src="js/toast.js"></script>
+<script src="js/modal.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/progress.js"></script>
+<script src="js/notes.js"></script>
+<script src="js/render.js"></script>
+<script src="js/sync.js"></script>
+<script src="js/dice.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

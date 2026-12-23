@@ -38,30 +38,27 @@ Deployed to GitHub Pages using GitHub Actions.
 
 Access the blog at: https://dsaadsa.github.io/artisanhub-blog/
 
-## ❄️ 冬日祝福子项目（public/winter）
+## ✦ 人生已完成清单（public/life）
 
-一个独立的静态祝福网页（冬至 × 平安夜 × 圣诞主题，原生 HTML/CSS/JS，零依赖），
-放在 `public/winter/` 下，随博客一起构建发布。
+原「❄️ 冬日祝福」页面已退役（`/winter/` 访问时自动跳转），由独立的
+「**人生已完成清单**」网页接替：189 件人生小事，点过的都会发光。
+原生 HTML/CSS/JS，零依赖零构建，放在 `public/life/` 随博客一起发布。
 
-- **线上地址**：https://dsaadsa.github.io/artisanhub-blog/winter/
-- **博客入口**：顶部导航「❄️ 冬日祝福」+ 首页渐变按钮
-- **本地调试**：`npm run dev` 后访问 http://localhost:3000/winter/
-  （或直接双击 `public/winter/index.html`，效果完全一致）
-- **人生清单填报**：页面含「🌸 人生已完成清单」189 项填报区，可一键推送到
-  作者本机的 SQLite 后台（管理面板 http://127.0.0.1:8787/admin/ ，用
-  life-checklist-server/start.bat 启动；本仓库不含该本地服务）
+- **线上地址**：https://dsaadsa.github.io/artisanhub-blog/life/
+- **博客入口**：顶部导航「✦ 人生清单」+ 首页极光渐变按钮
+- **主题**：极光星夜 / 白昼纸质双主题（右上角切换，记忆偏好）
+- **功能**：9 分类分区+分类进度、搜索/筛选、渐变进度环、里程碑庆祝、
+  双击写「一行小记忆」、人生抽签、撤销、导出/导入存档、
+  推送本地数据库、未同步提醒、银河模式彩蛋
+- **填报后台**：作者本机运行零依赖服务 `life-checklist-server`（Node 22.5+，内置 SQLite，
+  不在本仓库内）：管理面板 http://127.0.0.1:8787/admin/ 。
+  后台未开启时，填报自动存浏览器草稿，且可复制 JSON 手动导入，数据不丢
 
 ### 维护指南
 
-所有文案集中在 `public/winter/js/config.js`：
-
-- `to`：收礼人名字，全站自动替换（模板 `{{to}}`）
-- `blessings` / `gifts` / `poke` / `shortBlessings`：各类祝福文案
-- `events`：节日倒计时定义（month 为 0 基，11 = 十二月）
-- `checklist`：冬日小事清单（访客勾选保存在浏览器 localStorage）
-- `life.api`：人生清单填报后台地址（配套零依赖本地服务 life-checklist-server，
-  未启动时填报自动存本地草稿 + 可复制 JSON 手动导入；条目定义在 items.json，189 项）
-
-页面特性：飘雪（可接住幸运雪花）、打字机祝福卡、WebAudio 合成铃声（可静音）、
-拆礼物彩带、明信片墙、名字彩蛋。支持 `prefers-reduced-motion` 无障碍降级。
+- 文案与后台地址：`public/life/js/config.js`（`to` 换人、`api` 换后端域名）
+- 条目增删：改 life-checklist-server 的 `items.json` 后重新生成
+  `public/life/js/data/items.js`（两边保持同步）
+- 换肤：`public/life/css/tokens.css` 的两组主题变量
+- 支持 `prefers-reduced-motion` 无障碍降级
 

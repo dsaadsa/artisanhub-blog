@@ -1,0 +1,97 @@
+/* ============================================================
+   grid.css —— 分类分区 + 丸子网格 + 记忆角标
+   ============================================================ */
+
+main.wrap { padding-bottom: 30px; }
+
+.sec-block { margin: 26px 0; }
+
+.sec-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 2px 12px;
+}
+
+.sec-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--dot, var(--g2)); box-shadow: 0 0 10px var(--dot, var(--g2)); }
+
+.sec-name { font-family: var(--font-serif); font-size: 17px; letter-spacing: .06em; }
+.sec-emo { font-size: 17px; }
+
+.sec-nums { margin-left: auto; font-size: 12.5px; color: var(--ink-dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.sec-bar { width: 86px; height: 6px; border-radius: 99px; background: var(--line-soft); overflow: hidden; }
+.sec-bar > span {
+  display: block; height: 100%; width: 0;
+  background: linear-gradient(90deg, var(--g1), var(--g2));
+  border-radius: 99px;
+  transition: width .6s ease;
+}
+
+/* ---------- 丸子网格 ---------- */
+.pill-grid { display: flex; flex-wrap: wrap; gap: 9px 8px; }
+
+.pill {
+  position: relative;
+  border: 1.5px solid var(--pill-line);
+  background: var(--pill-bg);
+  color: var(--pill-ink);
+  font-size: 13.5px;
+  padding: 7px 13px;
+  border-radius: var(--r-pill);
+  transition: background .25s, color .25s, border-color .25s, transform .15s, box-shadow .25s;
+  user-select: none;
+}
+
+.pill:hover { transform: translateY(-2px); border-color: var(--done-line); color: var(--ink); }
+
+.pill.done {
+  background: var(--done-grad);
+  border-color: var(--done-line);
+  color: var(--done-ink);
+  font-weight: 600;
+  box-shadow: var(--done-glow);
+}
+
+/* 有记忆 = 右上角小星标 */
+.pill .memo {
+  position: absolute;
+  top: -6px;
+  right: -4px;
+  font-size: 11px;
+  line-height: 1;
+  text-shadow: 0 0 6px var(--g2);
+}
+
+.pill.bounce { animation: pillPop .35s ease; }
+
+@keyframes pillPop {
+  30% { transform: scale(1.18) rotate(-3deg); }
+  60% { transform: scale(.94); }
+}
+
+/* 抽签定位高亮 */
+.pill.spot { animation: spotPulse 1s ease 2; }
+
+@keyframes spotPulse {
+  50% { box-shadow: 0 0 0 5px var(--g2), 0 0 24px var(--g2); transform: scale(1.06); }
+}
+
+/* 逐条进场 */
+.pill.enter { animation: enterPill .4s ease backwards; }
+
+@keyframes enterPill {
+  from { opacity: 0; transform: translateY(8px) scale(.9); }
+}
+
+.empty-tip { text-align: center; color: var(--ink-dim); padding: 60px 0; font-size: 15px; }
+
+/* ---------- 页脚 ---------- */
+.foot { text-align: center; padding: 30px 18px 44px; }
+.foot p { font-size: 14px; color: var(--ink-soft); }
+#footLine { font-family: var(--font-serif); letter-spacing: .08em; }
+.foot-mini { font-size: 12.5px; margin-top: 8px; color: var(--ink-dim); }
+.foot-mini.dim { opacity: .75; }
+#syncStatus { transition: color .3s; }
+#syncStatus.ok { color: var(--ok); }
+#syncStatus.bad { color: var(--warn); }

@@ -1,0 +1,125 @@
+/* ============================================================
+   base.css —— 基底、极光背景、通用控件
+   ============================================================ */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-sans);
+  background: linear-gradient(180deg, var(--bg0) 0%, var(--bg1) 46%, var(--bg0) 100%);
+  background-attachment: fixed;
+  color: var(--ink);
+  min-height: 100vh;
+  transition: background .5s, color .5s;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+input { font: inherit; color: inherit; }
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 18px; }
+
+/* ---------- 极光背景 ---------- */
+.aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+
+.aurora .a {
+  position: absolute;
+  width: 58vmax;
+  height: 34vmax;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: .28;
+  animation: drift 17s ease-in-out infinite alternate;
+}
+
+.aurora .a1 { background: var(--g1); top: -14vmax; left: -8vmax; }
+.aurora .a2 { background: var(--g2); top: 4vmax; right: -16vmax; animation-delay: -6s; }
+.aurora .a3 { background: var(--g3); bottom: -18vmax; left: 24vw; animation-delay: -11s; }
+
+[data-theme="day"] .aurora .a { opacity: .14; }
+
+@keyframes drift {
+  to { transform: translate(6vw, 4vh) scale(1.15) rotate(6deg); }
+}
+
+/* 星星（仅夜间可见） */
+.aurora .stars {
+  position: absolute;
+  inset: 0;
+  opacity: var(--star-op);
+  transition: opacity .6s;
+  background-image:
+    radial-gradient(1.4px 1.4px at 12% 22%, #fff 45%, transparent 55%),
+    radial-gradient(1px 1px at 34% 8%, #cfe0ff 45%, transparent 55%),
+    radial-gradient(1.6px 1.6px at 58% 30%, #fff 45%, transparent 55%),
+    radial-gradient(1px 1px at 76% 12%, #ffe9c9 45%, transparent 55%),
+    radial-gradient(1.2px 1.2px at 88% 34%, #fff 45%, transparent 55%),
+    radial-gradient(1px 1px at 22% 44%, #cfe0ff 45%, transparent 55%),
+    radial-gradient(1.4px 1.4px at 66% 50%, #fff 45%, transparent 55%),
+    radial-gradient(1px 1px at 44% 16%, #ffe9c9 45%, transparent 55%);
+  animation: twinkle 3.4s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle { from { opacity: calc(var(--star-op) * .55); } to { opacity: var(--star-op); } }
+
+/* ---------- 通用控件 ---------- */
+.icon-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  font-size: 19px;
+  transition: transform .25s, box-shadow .25s;
+}
+
+.icon-btn:hover { transform: rotate(18deg) scale(1.08); box-shadow: var(--done-glow); }
+
+.tbtn {
+  border: 1px solid var(--line);
+  background: var(--glass);
+  backdrop-filter: blur(8px);
+  border-radius: 12px;
+  padding: 8px 14px;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  transition: all .2s;
+  white-space: nowrap;
+}
+
+.tbtn:hover:not(:disabled) { color: var(--ink); border-color: var(--done-line); box-shadow: var(--done-glow); transform: translateY(-1px); }
+.tbtn:disabled { opacity: .4; cursor: not-allowed; }
+
+.tbtn.main {
+  background: linear-gradient(135deg, var(--g1), var(--g2) 55%, var(--g3));
+  color: #10162e;
+  font-weight: 700;
+  border: none;
+}
+
+[data-theme="day"] .tbtn.main { color: #fffdf6; }
+
+.tbtn.main:hover:not(:disabled) { filter: brightness(1.1); }
+
+/* ---------- 彩蛋：银河模式 ---------- */
+body.galaxy .aurora .a { opacity: .5; animation-duration: 9s; }
+body.galaxy .aurora .stars {
+  --star-op: 1;
+  background-size: 260px 260px;
+  animation: twinkle 1.2s ease-in-out infinite alternate;
+}
+body.galaxy .pill.done { box-shadow: 0 0 16px var(--done-line), var(--done-glow); }
+
+/* ---------- 减少动态 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: .01s !important; transition-duration: .01s !important; }
+}

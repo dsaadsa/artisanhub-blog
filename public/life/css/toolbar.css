@@ -1,0 +1,93 @@
+/* ============================================================
+   toolbar.css —— 吸顶工具栏：分类 / 搜索 / 动作
+   ============================================================ */
+
+.toolbar {
+  position: sticky;
+  top: 10px;
+  z-index: 20;
+  max-width: var(--wrap);
+  margin: 22px auto 8px;
+  padding: 12px 14px;
+  background: var(--glass-strong);
+  border: 1px solid var(--line-soft);
+  border-radius: 18px;
+  backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-soft);
+}
+
+.tool-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+.tool-row + .tool-row { margin-top: 10px; }
+
+/* 分类 chips */
+.cat-chips { display: flex; gap: 7px; flex-wrap: wrap; flex: 1; }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 5px 12px;
+  font-size: 13px;
+  color: var(--ink-soft);
+  transition: all .2s;
+}
+
+.chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--dot, var(--g2)); }
+
+.chip b { font-weight: 500; font-size: 11.5px; color: var(--ink-dim); font-variant-numeric: tabular-nums; }
+
+.chip:hover { color: var(--ink); transform: translateY(-1px); }
+
+.chip.on {
+  color: var(--ink);
+  border-color: var(--done-line);
+  background: var(--done-grad);
+  box-shadow: var(--done-glow);
+}
+
+/* 搜索 */
+.tool-search { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+#searchInput {
+  width: 190px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--pill-bg);
+  padding: 7px 12px;
+  font-size: 13.5px;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+#searchInput:focus { border-color: var(--done-line); box-shadow: var(--done-glow); }
+#searchInput::placeholder { color: var(--ink-dim); }
+
+.only-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ink-soft);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.only-done input { accent-color: var(--g2); width: 15px; height: 15px; cursor: pointer; }
+
+/* 动作行 */
+.tool-actions { justify-content: flex-start; }
+
+.sync-dot { color: var(--ink-dim); font-size: 13px; transition: color .3s; margin-left: auto; }
+.sync-dot.dirty { color: var(--g3); animation: dotBlink 1.6s ease infinite; }
+
+@keyframes dotBlink { 50% { opacity: .35; } }
+
+@media (max-width: 620px) {
+  .toolbar { top: 6px; }
+  #searchInput { width: 100%; }
+  .tool-search { width: 100%; }
+}

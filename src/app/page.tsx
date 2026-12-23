@@ -41,10 +41,10 @@ export default function Home() {
                   了解更多
                 </Link>
                 <Link
-                  href="/winter/"
-                  className="inline-flex h-11 items-center rounded-full bg-gradient-to-r from-[#ff8fab] via-[#ff9a56] to-[#ffab3d] px-6 text-[14px] font-medium text-white shadow-sm transition-all duration-500 ease-out hover:brightness-110"
+                  href="/life/"
+                  className="inline-flex h-11 items-center rounded-full bg-gradient-to-r from-[#6be3c0] via-[#9d8cff] to-[#ffb58a] px-6 text-[14px] font-medium text-[#141830] shadow-sm transition-all duration-500 ease-out hover:brightness-110"
                 >
-                  ❄️ 冬日祝福
+                  ✦ 人生清单
                 </Link>
               </div>
             </motion.div>

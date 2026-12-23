@@ -1,21 +1,20 @@
 /* ============================================================
-   modules/toast.js —— 底部轻提示
+   toast.js —— 底部轻提示
    ============================================================ */
-window.WW = window.WW || {};
+window.LC = window.LC || {};
 
-WW.toast = (function () {
+LC.toast = (function () {
   'use strict';
 
-  var timer = null;
+  var el, timer = null;
 
   function show(msg, ms) {
-    var el = document.getElementById('toast');
+    if (!el) el = document.getElementById('toast');
+    if (!el) return;
     el.textContent = msg;
     el.classList.add('show');
     clearTimeout(timer);
-    timer = setTimeout(function () {
-      el.classList.remove('show');
-    }, ms || 2600);
+    timer = setTimeout(function () { el.classList.remove('show'); }, ms || 2800);
   }
 
   return { show: show };

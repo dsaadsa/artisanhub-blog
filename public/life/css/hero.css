@@ -1,0 +1,121 @@
+/* ============================================================
+   hero.css —— 英雄区：标题、进度环、里程碑
+   ============================================================ */
+
+.hero { padding: 44px 18px 10px; }
+
+.hero-inner { max-width: var(--wrap); margin: 0 auto; }
+
+.hero-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.brand { display: flex; align-items: center; gap: 16px; }
+
+.brand-mark {
+  font-size: 44px;
+  line-height: 1;
+  background: linear-gradient(135deg, var(--g1), var(--g2), var(--g3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: pulseStar 4s ease-in-out infinite;
+}
+
+@keyframes pulseStar { 50% { transform: scale(1.12) rotate(8deg); filter: drop-shadow(0 0 12px var(--g2)); } }
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(26px, 4.6vw, 38px);
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+
+.hero-sub { font-size: 14px; color: var(--ink-soft); margin-top: 6px; letter-spacing: .06em; }
+
+/* ---------- 统计区 ---------- */
+.hero-stats {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 5vw, 54px);
+  margin-top: 30px;
+  padding: 22px 26px;
+  background: var(--glass);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-card);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-soft);
+  flex-wrap: wrap;
+}
+
+.ring-box { position: relative; width: 132px; height: 132px; flex: none; }
+
+.ring-box svg { transform: rotate(-90deg); }
+
+.ring-bg { fill: none; stroke: var(--line-soft); stroke-width: 9; }
+
+.ring-fg {
+  fill: none;
+  stroke: url(#ringGrad);
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-dasharray: 326.7;
+  stroke-dashoffset: 326.7;
+  transition: stroke-dashoffset .9s cubic-bezier(.22, 1, .36, 1);
+  filter: drop-shadow(0 0 6px var(--g2));
+}
+
+.ring-num {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.ring-num b { font-size: 34px; font-family: var(--font-serif); }
+.ring-num small { font-size: 13px; color: var(--ink-soft); margin-top: -4px; }
+
+.stats-side { flex: 1; min-width: 240px; }
+
+.stats-line { font-size: 15px; color: var(--ink-soft); }
+.stats-line b { font-size: 26px; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+/* 里程碑 */
+.milestones { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0 8px; }
+
+.ms {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--ink-dim);
+  border: 1px dashed var(--line);
+  border-radius: 99px;
+  padding: 5px 12px;
+  transition: all .4s;
+}
+
+.ms .ms-ic { font-size: 13px; }
+
+.ms.reached {
+  border-style: solid;
+  border-color: var(--done-line);
+  color: var(--ink);
+  background: var(--done-grad);
+  box-shadow: var(--done-glow);
+  animation: msPop .5s ease;
+}
+
+@keyframes msPop { 40% { transform: scale(1.14); } }
+
+.stats-quote { font-size: 13px; color: var(--ink-soft); font-family: var(--font-serif); min-height: 20px; letter-spacing: .04em; }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 560px) {
+  .hero { padding-top: 28px; }
+  .hero-stats { justify-content: center; text-align: center; }
+}
