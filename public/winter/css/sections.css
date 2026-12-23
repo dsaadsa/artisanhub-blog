@@ -684,6 +684,74 @@
 .li .li-emoji { font-size: 20px; }
 .li-text { font-size: 16px; transition: color .2s; }
 
+/* ---------- 人生已完成清单（填报区） ---------- */
+.life-card {
+  max-width: 720px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, .95);
+  border: 2px solid #fff;
+  border-radius: 24px;
+  padding: 26px 24px 20px;
+  box-shadow: var(--shadow-soft);
+}
+
+.life-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.life-em { font-size: 44px; animation: floaty 3s ease-in-out infinite; }
+.life-head-text h3 { font-size: 21px; color: var(--c-ink); text-align: left; }
+.life-count { font-size: 14px; color: var(--c-ink-soft); margin-top: 4px; }
+.life-count b { font-size: 22px; color: var(--c-pink-deep); font-variant-numeric: tabular-nums; }
+
+.life-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px 8px;
+  justify-content: flex-start;
+}
+
+.life-pill {
+  border: 1.5px solid #f0e4ea;
+  background: #fff;
+  color: #6b7078;
+  font-size: 13.5px;
+  padding: 7px 13px;
+  border-radius: 11px;
+  transition: background .2s, color .2s, transform .15s, border-color .2s;
+}
+
+.life-pill:hover { transform: translateY(-2px); border-color: var(--c-pink-soft); }
+
+.life-pill.done {
+  background: #f9a8c5;
+  border-color: #f9a8c5;
+  color: #7c3a55;
+  font-weight: 600;
+}
+
+.life-pill.bounce { animation: pillPop .35s ease; }
+
+.life-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 22px;
+}
+
+.life-status {
+  text-align: center;
+  font-size: 13px;
+  color: var(--c-ink-soft);
+  margin-top: 14px;
+  line-height: 1.8;
+}
+
 /* ---------- 明信片墙 ---------- */
 .pc-grid {
   display: grid;

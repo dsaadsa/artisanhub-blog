@@ -35,6 +35,7 @@
     <a href="#dream"  class="nav-link">🎈 心愿</a>
     <a href="#doodle" class="nav-link">🖌️ 画板</a>
     <a href="#list"   class="nav-link">✅ 清单</a>
+    <a href="#life"   class="nav-link">🌸 人生清单</a>
     <a href="#cards"  class="nav-link">🖼️ 明信片</a>
     <button class="nav-bell" id="bellBtn" title="音效开关" aria-label="音效开关">🔔</button>
   </nav>
@@ -252,6 +253,30 @@
       </div>
     </section>
 
+    <!-- 人生已完成清单（填报 → 本地数据库） -->
+    <section class="sec reveal" id="life">
+      <div class="sec-head">
+        <h2>🌸 人生已完成清单</h2>
+        <p>189 件人生小事——点过的都会变粉，填完一键推送</p>
+      </div>
+      <div class="life-card">
+        <div class="life-top">
+          <span class="life-em">🌸</span>
+          <div class="life-head-text">
+            <h3>人生已完成清单</h3>
+            <p class="life-count">已完成 <b id="lifeCount">0</b> / <span id="lifeTotal">189</span></p>
+          </div>
+        </div>
+        <div class="life-grid" id="lifeGrid"></div>
+        <div class="life-actions">
+          <button class="main" id="lifeSubmit">📮 推送填报结果</button>
+          <button id="lifeCopy">📋 复制结果</button>
+          <button id="lifeReset">🧹 清空重填</button>
+        </div>
+        <p class="life-status" id="lifeStatus">清单会自动存在这台设备上，刷新不丢 ✨</p>
+      </div>
+    </section>
+
     <!-- 明信片墙 -->
     <section class="sec reveal" id="cards">
       <div class="sec-head">
@@ -297,6 +322,7 @@
   <script src="js/fx/chime.js"></script>
   <script src="js/fx/reveal.js"></script>
   <script src="js/fx/lights.js"></script>
+  <script src="js/data/life-items.js"></script>
 
   <script src="js/modules/toast.js"></script>
   <script src="js/modules/modal.js"></script>
@@ -313,6 +339,7 @@
   <script src="js/modules/snowman.js"></script>
   <script src="js/modules/doodle.js"></script>
   <script src="js/modules/checklist.js"></script>
+  <script src="js/modules/life.js"></script>
   <script src="js/modules/postcards.js"></script>
   <script src="js/modules/marquee.js"></script>
   <script src="js/modules/easter-egg.js"></script>

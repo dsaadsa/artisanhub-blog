@@ -116,6 +116,11 @@
   to { transform: translate(var(--sway, 0px), -118vh) rotate(var(--tilt, 6deg)); }
 }
 
+@keyframes pillPop {
+  40% { transform: scale(1.16) rotate(-2deg); }
+  100% { transform: scale(1); }
+}
+
 /* ---------- 无障碍：减少动态 ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

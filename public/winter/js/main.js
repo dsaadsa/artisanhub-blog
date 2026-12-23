@@ -38,6 +38,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   /* 7. 记录与展示 */
   WW.checklist.init();
+  WW.life.init();
   WW.postcards.init();
   WW.marquee.init();
 
