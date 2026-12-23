@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   /* 2. 基础交互 */
   WW.modal.init();
-  WW.toast.show('欢迎 ' + WW.config.to + '，接好这一整个冬天 ❄️（这次有十个模块！）', 3600);
+  WW.toast.show('欢迎 ' + WW.config.to + '，接好这一整个冬天 ❄️（这次有十一个模块！）', 3600);
 
   /* 3. 视觉/音效层 */
   WW.sparkles.init();

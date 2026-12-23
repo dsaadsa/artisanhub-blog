@@ -47,6 +47,9 @@ Access the blog at: https://dsaadsa.github.io/artisanhub-blog/
 - **博客入口**：顶部导航「❄️ 冬日祝福」+ 首页渐变按钮
 - **本地调试**：`npm run dev` 后访问 http://localhost:3000/winter/
   （或直接双击 `public/winter/index.html`，效果完全一致）
+- **人生清单填报**：页面含「🌸 人生已完成清单」189 项填报区，可一键推送到
+  作者本机的 SQLite 后台（管理面板 http://127.0.0.1:8787/admin/ ，用
+  life-checklist-server/start.bat 启动；本仓库不含该本地服务）
 
 ### 维护指南
 
@@ -56,6 +59,8 @@ Access the blog at: https://dsaadsa.github.io/artisanhub-blog/
 - `blessings` / `gifts` / `poke` / `shortBlessings`：各类祝福文案
 - `events`：节日倒计时定义（month 为 0 基，11 = 十二月）
 - `checklist`：冬日小事清单（访客勾选保存在浏览器 localStorage）
+- `life.api`：人生清单填报后台地址（配套零依赖本地服务 life-checklist-server，
+  未启动时填报自动存本地草稿 + 可复制 JSON 手动导入；条目定义在 items.json，189 项）
 
 页面特性：飘雪（可接住幸运雪花）、打字机祝福卡、WebAudio 合成铃声（可静音）、
 拆礼物彩带、明信片墙、名字彩蛋。支持 `prefers-reduced-motion` 无障碍降级。
