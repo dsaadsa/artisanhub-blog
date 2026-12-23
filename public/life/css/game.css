@@ -1,0 +1,209 @@
+/* ============================================================
+   game.css —— HUD / 连击 / XP飘字 / 星座连线 / 追流星 / 成就墙
+   ============================================================ */
+
+/* ---------- HUD 徽章行（hero 内） ---------- */
+.hud {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.hud-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  background: var(--glass);
+  backdrop-filter: blur(8px);
+  border-radius: 99px;
+  padding: 6px 14px;
+  font-size: 13px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.hud-badge b { color: var(--ink); font-weight: 700; }
+
+.hud-lv { border-color: var(--done-line); box-shadow: var(--done-glow); }
+.hud-lv #hudTitle { font-family: var(--font-serif); letter-spacing: .08em; }
+
+/* 经验条 */
+.hud-xp { display: inline-flex; flex-direction: column; gap: 4px; min-width: 150px; }
+.hud-xp .xp-row { display: flex; justify-content: space-between; font-size: 11px; color: var(--ink-dim); }
+.xp-bar { height: 6px; border-radius: 99px; background: var(--line-soft); overflow: hidden; }
+.xp-bar > span {
+  display: block; height: 100%; width: 0;
+  background: linear-gradient(90deg, var(--g1), var(--g2), var(--g3));
+  background-size: 200% 100%;
+  animation: xpFlow 3s linear infinite;
+  border-radius: 99px;
+  transition: width .6s ease;
+}
+@keyframes xpFlow { to { background-position: 200% 0; } }
+
+/* ---------- COMBO 浮标 ---------- */
+#comboTag {
+  position: fixed;
+  top: 78px;
+  right: 22px;
+  z-index: 30;
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  background: linear-gradient(135deg, var(--g1), var(--g2), var(--g3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0;
+  transform: translateY(-8px) scale(.9);
+  transition: all .25s;
+  pointer-events: none;
+  text-shadow: 0 0 24px rgba(157, 140, 255, .2);
+}
+#comboTag.on { opacity: 1; transform: translateY(0) scale(1); animation: comboPulse .4s ease; }
+@keyframes comboPulse { 40% { transform: scale(1.2); } }
+
+/* ---------- +XP 飘字 ---------- */
+.xp-float {
+  position: fixed;
+  z-index: 81;
+  transform: translateX(-50%);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--g1);
+  text-shadow: 0 0 10px var(--g2);
+  pointer-events: none;
+  animation: xpUp 1.05s ease-out forwards;
+}
+@keyframes xpUp {
+  from { opacity: 0; margin-top: 6px; }
+  25%  { opacity: 1; }
+  to   { opacity: 0; margin-top: -34px; }
+}
+
+/* ---------- 星座连线层 ---------- */
+#constel {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.cline {
+  stroke: url(#cgLine);
+  stroke-width: 2;
+  stroke-linecap: round;
+  fill: none;
+  opacity: .85;
+  filter: drop-shadow(0 0 4px var(--g2));
+  transition: stroke-dashoffset .45s ease-out;
+}
+.cline.fade { transition: opacity .9s; opacity: 0; }
+.cdot { fill: var(--g1); opacity: .9; transition: opacity .8s; }
+.cdot.fade { opacity: 0; }
+
+/* ---------- 追流星 ---------- */
+#fall {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: radial-gradient(ellipse at 50% 0%, rgba(24, 34, 78, .92), rgba(8, 10, 25, .95));
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  animation: fadeIn .3s ease;
+}
+#fall[hidden] { display: none; }
+#fall.ending { opacity: 0; transition: opacity .3s; pointer-events: none; }
+
+.fall-hud {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border: 1px solid var(--line);
+  background: rgba(12, 17, 40, .7);
+  border-radius: 99px;
+  padding: 9px 22px;
+  font-size: 15px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.fall-hud b { font-size: 18px; font-variant-numeric: tabular-nums; }
+#fCombo { color: var(--g3); font-weight: 800; min-width: 34px; }
+
+.fall-field { position: absolute; inset: 0; }
+
+.fs {
+  position: absolute;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  animation: fsFall var(--fdur, 3s) linear forwards;
+  filter: drop-shadow(0 0 8px var(--g2));
+  transition: transform .1s;
+}
+.fs:hover { transform: scale(1.25); }
+.fs.gold {
+  font-size: 34px;
+  filter: drop-shadow(0 0 14px var(--g3)) drop-shadow(0 0 4px #fff);
+  animation-name: fsFall, wobble;
+  animation-duration: var(--fdur, 3s), 1s;
+  animation-timing-function: linear, ease-in-out;
+  animation-iteration-count: 1, infinite;
+}
+@keyframes fsFall { to { top: 106vh; } }
+@keyframes wobble { 50% { margin-left: 24px; } }
+
+.fall-tip {
+  position: absolute;
+  bottom: 14px;
+  width: 100%;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--ink-dim);
+  pointer-events: none;
+}
+
+/* ---------- 成就墙 ---------- */
+.ach-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 10px;
+  margin-top: 4px;
+}
+.ach {
+  border: 1px solid var(--done-line);
+  background: var(--done-grad);
+  border-radius: 14px;
+  padding: 12px 10px 10px;
+  text-align: center;
+  box-shadow: var(--done-glow);
+}
+.ach .ach-ic { font-size: 26px; display: block; }
+.ach b { display: block; font-size: 13px; margin-top: 6px; }
+.ach p { font-size: 11px; color: var(--ink-soft); margin-top: 4px; line-height: 1.5; }
+.ach time { font-size: 10.5px; color: var(--ink-dim); }
+.ach.lock {
+  border-style: dashed;
+  border-color: var(--line);
+  background: var(--pill-bg);
+  box-shadow: none;
+  opacity: .55;
+  filter: grayscale(.8);
+}
+
+/* 移动端 */
+@media (max-width: 620px) {
+  .hud { justify-content: center; }
+  #comboTag { top: 66px; right: 12px; font-size: 18px; }
+  .fall-hud { font-size: 13px; gap: 12px; padding: 8px 14px; }
+}

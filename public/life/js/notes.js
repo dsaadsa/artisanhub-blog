@@ -39,6 +39,7 @@ LC.notes = (function () {
       LC.toast.show(m ? '小记忆收进抽屉了 🗃️' : '记忆已清空');
       LC.fx.sparkAt(document.querySelector('.pill[data-id="' + item.id + '"]'));
       LC.render.fullRefresh();
+      if (LC.ach) LC.ach.onNoteSaved();
     }
 
     function remove() {

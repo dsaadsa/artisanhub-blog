@@ -22,11 +22,21 @@ LC.sync = (function () {
       var n = LC.state.noteOf(id);
       if (n && n.m) notes[id] = { m: n.m, d: n.d || '' };
     });
+    var g = LC.state.game();
     return {
       to: LC.config.to,
       total: LC.items.length,
       items: LC.state.doneIds(),
       notes: notes,
+      game: {
+        level: LC.game ? LC.game.levelOf(g.xp) + 1 : 1,
+        xp: g.xp,
+        bestCombo: g.bestCombo,
+        bestGame: g.bestGame,
+        catches: g.catches,
+        games: g.games,
+        ach: Object.keys(g.ach).length
+      },
       ts: new Date().toISOString(),
       from: 'life-checklist-page'
     };

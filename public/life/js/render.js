@@ -132,6 +132,7 @@ LC.render = (function () {
     void el.offsetWidth;
     el.classList.add('bounce');
     if (now) LC.fx.sparkAt(el);
+    if (now && LC.game) LC.game.onLight(item, el);   /* 🎮 XP/连击/星座线/成就 */
 
     /* 局部刷新计数（含筛选后隐藏区的进度条） */
     refreshCounts();

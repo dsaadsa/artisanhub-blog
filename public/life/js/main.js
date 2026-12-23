@@ -30,6 +30,7 @@ document.addEventListener('DOMContentLoaded', function () {
   /* ---------- 模块装配 ---------- */
   LC.modal.init();
   LC.state.load();
+  LC.game.init();            /* 🎮 需要先于 render（onLight 钩子） */
   LC.progress.init(LC.state.doneIds().length, LC.items.length);
   LC.render.init();          /* 内部会刷一次 progress */
   LC.sync.init();
@@ -37,6 +38,8 @@ document.addEventListener('DOMContentLoaded', function () {
   /* ---------- 工具栏动作 ---------- */
   document.getElementById('btnSync').addEventListener('click', function () { LC.sync.submit(this); });
   document.getElementById('btnDice').addEventListener('click', function () { LC.dice.roll(); });
+  document.getElementById('btnFall').addEventListener('click', function () { LC.starfall.start(); });
+  document.getElementById('btnAch').addEventListener('click', function () { LC.ach.openWall(); });
   document.getElementById('btnExport').addEventListener('click', function () { LC.sync.exportFile(); });
   document.getElementById('btnImport').addEventListener('click', function () { LC.sync.openImport(); });
 
@@ -74,7 +77,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   /* ---------- 开发者留言 ---------- */
   console.log(
-    '%c✦ ' + LC.config.to + ' 的人生星图\n%c双击丸子写小记忆 · 连点 10 下左上角的星试试 · 数据同步请开 life-checklist-server',
+    '%c✦ ' + LC.config.to + ' 的人生星图 🎮\n%c双击丸子写小记忆 · 🌠 追流星挑战 · 连点 10 下左上角的星进入银河模式',
     'font-size:16px;color:#9d8cff;font-weight:bold;',
     'font-size:12px;color:#9da8c8;'
   );

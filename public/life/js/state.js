@@ -8,8 +8,17 @@ LC.state = (function () {
   'use strict';
 
   var KEY = 'lc-state-v1';
-  var s = { done: {}, notes: {}, synced: '' };
+  var s = { done: {}, notes: {}, synced: '', game: newGame() };
   var undoStack = [];      /* [{id, field, before}] */
+
+  function newGame() {
+    return {
+      xp: 0, level: 0, bestCombo: 0, bestGame: 0, catches: 0,
+      ach: {},                       /* id -> 解锁时间戳 */
+      litToday: { d: '', n: 0 },     /* 今日点亮计数 */
+      games: 0                       /* 挑战局数 */
+    };
+  }
 
   function load() {
     try {
@@ -19,6 +28,7 @@ LC.state = (function () {
         s.done = o.done || {};
         s.notes = o.notes || {};
         s.synced = o.synced || '';
+        s.game = Object.assign(newGame(), o.game || {});
       }
     } catch (e) { /* 损坏则重来 */ }
   }
@@ -69,16 +79,38 @@ LC.state = (function () {
 
   function isDirty() { return hash() !== s.synced; }
 
-  function snapshot() { return { version: 1, to: LC.config.to, done: s.done, notes: s.notes, at: new Date().toISOString() }; }
+  function snapshot() {
+    return { version: 2, to: LC.config.to, done: s.done, notes: s.notes, game: s.game, at: new Date().toISOString() };
+  }
 
-  /* 导入（覆盖式），并记一次同步基准 */
+  /* 导入（覆盖式） */
   function restore(o) {
     if (!o || typeof o !== 'object' || (!o.done && !o.items)) return false;
     s.done = {};
     if (o.items) { o.items.forEach(function (id) { s.done[id] = 1; }); }   /* 后台提交格式 */
     else { Object.keys(o.done).forEach(function (id) { if (o.done[id]) s.done[id] = 1; }); }
     s.notes = o.notes || {};
+    if (o.game) s.game = Object.assign(newGame(), o.game);
     undoStack = [];
+    save();
+    return true;
+  }
+
+  /* ---------- 游戏数据 ---------- */
+
+  function game() { return s.game; }
+
+  function bumpToday() {
+    var t = LC.utils.today();
+    if (s.game.litToday.d !== t) s.game.litToday = { d: t, n: 0 };
+    s.game.litToday.n++;
+    save();
+    return s.game.litToday.n;
+  }
+
+  function unlockAch(id) {
+    if (s.game.ach[id]) return false;
+    s.game.ach[id] = Date.now();
     save();
     return true;
   }
@@ -88,6 +120,7 @@ LC.state = (function () {
     setDone: setDone, setNote: setNote, notes: function () { return s.notes; },
     noteOf: function (id) { return s.notes[id]; },
     canUndo: canUndo, undo: undo, markSynced: markSynced, isDirty: isDirty,
-    snapshot: snapshot, restore: restore
+    snapshot: snapshot, restore: restore,
+    game: game, bumpToday: bumpToday, unlockAch: unlockAch
   };
 })();

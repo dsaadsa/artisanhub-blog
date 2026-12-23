@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="css/toolbar.css">
 <link rel="stylesheet" href="css/grid.css">
 <link rel="stylesheet" href="css/overlay.css">
+<link rel="stylesheet" href="css/game.css">
 </head>
 <body>
 
@@ -34,6 +35,16 @@
         </div>
       </div>
       <button class="icon-btn" id="themeBtn" title="切换主题">🌙</button>
+    </div>
+
+    <!-- 🎮 游戏 HUD -->
+    <div class="hud">
+      <span class="hud-badge hud-lv"><b id="hudLv">🌑 Lv.1</b> · <span id="hudTitle">人间新手</span></span>
+      <span class="hud-badge hud-xp">
+        <span class="xp-row"><span>经验</span><span id="hudBarTip">0 XP</span></span>
+        <span class="xp-bar"><span id="hudBarFill"></span></span>
+      </span>
+      <span class="hud-badge" title="累计点亮的经验值">✦ <b id="hudScore">0</b></span>
     </div>
 
     <div class="hero-stats">
@@ -71,6 +82,8 @@
   </div>
   <div class="tool-row tool-actions">
     <button class="tbtn main" id="btnSync">📡 同步到本地数据库</button>
+    <button class="tbtn" id="btnFall">🌠 追流星挑战</button>
+    <button class="tbtn" id="btnAch">🏅 成就 <b id="hudAch"></b></button>
     <button class="tbtn" id="btnDice">🎲 人生抽签</button>
     <button class="tbtn" id="btnUndo" disabled>↩︎ 撤销</button>
     <button class="tbtn" id="btnExport">💾 导出存档</button>
@@ -112,6 +125,9 @@
 <!-- 彩带层 -->
 <div class="fx-layer" id="fx" aria-hidden="true"></div>
 
+<!-- COMBO 浮标 -->
+<span id="comboTag" aria-hidden="true"></span>
+
 <script src="js/config.js"></script>
 <script src="js/utils.js"></script>
 <script src="js/data/items.js"></script>
@@ -119,11 +135,15 @@
 <script src="js/toast.js"></script>
 <script src="js/modal.js"></script>
 <script src="js/fx.js"></script>
+<script src="js/constellation.js"></script>
+<script src="js/achievements.js"></script>
+<script src="js/game.js"></script>
 <script src="js/progress.js"></script>
 <script src="js/notes.js"></script>
 <script src="js/render.js"></script>
 <script src="js/sync.js"></script>
 <script src="js/dice.js"></script>
+<script src="js/starfall.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
